@@ -1,0 +1,88 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: Gateway BCM Dashboard
+VAL_TABLE_ SeatPos_VT 2 "Pos2" 1 "Pos1" 0 "None" ;
+VAL_TABLE_ OnOff_VT 1 "On" 0 "Off" ;
+VAL_TABLE_ DoorLock_VT 1 "Locked" 0 "Unlocked" ;
+VAL_TABLE_ EngineState_VT 1 "On" 0 "Off" ;
+
+
+BO_ 2016 DiagCommand: 1 Gateway
+ SG_ DiagnosticCommand : 0|8@1+ (1,0) [0|255] ""  Dashboard
+
+BO_ 769 SeatFeedback: 1 Gateway
+ SG_ SeatPositionFeedback : 0|2@1+ (1,0) [0|2] ""  Dashboard
+
+BO_ 768 SeatRequest: 1 Dashboard
+ SG_ SeatHeatingRequest : 2|1@1+ (1,0) [0|1] ""  Gateway
+ SG_ SeatPositionRequest : 0|2@1+ (1,0) [0|2] ""  Gateway
+
+BO_ 513 HeadLightStatus: 1 BCM
+ SG_ HeadLightStatus : 0|1@1+ (1,0) [0|1] ""  Gateway
+
+BO_ 512 DoorStatus: 1 BCM
+ SG_ DoorLockStatus : 0|1@1+ (1,0) [0|1] ""  Gateway
+
+BO_ 272 VehicleData: 2 Dashboard
+ SG_ VehicleSpeed : 0|16@1+ (0.01,0) [0|220] "km/h"  Gateway
+
+BO_ 256 EngineData: 3 Dashboard
+ SG_ EngineState : 16|2@1+ (1,0) [0|1] ""  Gateway
+ SG_ EngineSpeed : 0|16@1+ (0.25,0) [0|8000] "rpm"  Gateway
+
+
+
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgSendType" ENUM  "Cyclic","Event";
+BA_DEF_  "BusType" STRING ;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "GenMsgSendType" "Cyclic";
+BA_DEF_DEF_  "BusType" "CAN";
+BA_ "GenMsgCycleTime" BO_ 2016 0;
+BA_ "GenMsgSendType" BO_ 2016 1;
+BA_ "GenMsgCycleTime" BO_ 769 100;
+BA_ "GenMsgCycleTime" BO_ 768 100;
+BA_ "GenMsgCycleTime" BO_ 513 200;
+BA_ "GenMsgCycleTime" BO_ 512 200;
+BA_ "GenMsgCycleTime" BO_ 272 100;
+BA_ "GenMsgCycleTime" BO_ 256 50;
+VAL_ 769 SeatPositionFeedback 2 "Pos2" 1 "Pos1" 0 "None" ;
+VAL_ 768 SeatHeatingRequest 1 "On" 0 "Off" ;
+VAL_ 768 SeatPositionRequest 2 "Pos2" 1 "Pos1" 0 "None" ;
+VAL_ 513 HeadLightStatus 1 "On" 0 "Off" ;
+VAL_ 512 DoorLockStatus 1 "Locked" 0 "Unlocked" ;
+VAL_ 256 EngineState 1 "On" 0 "Off" ;
+

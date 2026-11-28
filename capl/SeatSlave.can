@@ -1,0 +1,6 @@
+/*@!Encoding:1252*/
+
+on linFrame SeatCmd
+{
+  $SeatStatus::SeatPositionStatus = $SeatCmd::SeatPosition;
+}

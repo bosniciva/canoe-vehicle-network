@@ -1,0 +1,173 @@
+/*@!Encoding:1252*/
+/*
+CAN      -> LIN      SeatPositionRequest, SeatHeatingRequest
+LIN      -> CAN      SeatPositionFeedback
+CAN      -> FlexRay  VehicleSpeed
+Ethernet -> CAN      DiagnosticCommand
+*/
+
+variables
+{
+  UdpSocket gSocket;
+  char gRxBuffer[1500];
+
+  message DiagCommand gDiagMsg;
+
+  dword gRoutedCount = 0;
+
+  int gLastSeatPos = -1;
+  int gLastSeatHeating = -1;
+  int gLastSeatFb = -1;
+  double gLastSpeed = -1;
+  int gLastIgnition = -1;
+
+  msTimer tClock;
+  const dword kClockStepMs = 10;
+  dword gNowMs = 0;
+
+  const dword kMinGapMs = 200;
+  dword gLastDiagTimeMs = 0;
+  dword gDroppedCount = 0;
+}
+
+on start
+{
+  gSocket = UdpSocket::Open(0, 40001);
+  write("Gateway: UdpSocket::Open on port 40001, result %d", IpGetLastError());
+
+  if (IpGetLastError() != 0)
+  {
+    write("Gateway: UdpSocket::Open failed with result %d", IpGetLastError());
+  }
+  else
+  {
+    gSocket.ReceiveFrom(gRxBuffer, elcount(gRxBuffer));
+    write("Gateway: ReceiveFrom started, socket result %d", gSocket.GetLastSocketError());
+
+    if ((gSocket.GetLastSocketError() != 0) && (gSocket.GetLastSocketError() != 997))
+    {
+      write("Gateway: ReceiveFrom failed with result %d", gSocket.GetLastSocketError());
+    }
+  }
+
+  @sysvar::Vehicle::RoutedMessageCounter = 0;
+  sysSetVariableString(sysvar::Vehicle::LastRoutedSignal, "-");
+  @sysvar::Vehicle::GatewayStatus = 1;
+  @sysvar::Vehicle::DiagDroppedCount = 0;
+
+  setTimer(tClock, kClockStepMs);
+}
+
+on timer tClock
+{
+  gNowMs += kClockStepMs;
+  setTimer(tClock, kClockStepMs);
+}
+
+on preStop
+{
+  gSocket.Close();
+  cancelTimer(tClock);
+  @sysvar::Vehicle::GatewayStatus = 0;
+}
+
+void RouteDone( char signalName[] )
+{
+  gRoutedCount++;
+  @sysvar::Vehicle::RoutedMessageCounter = gRoutedCount;
+  sysSetVariableString(sysvar::Vehicle::LastRoutedSignal, signalName);
+}
+
+on message SeatRequest
+{
+  if (this.SeatPositionRequest != gLastSeatPos)
+  {
+    gLastSeatPos = this.SeatPositionRequest;
+    $SeatCmd::SeatPosition = gLastSeatPos;
+    RouteDone("SeatPositionRequest");
+  }
+
+  if (this.SeatHeatingRequest != gLastSeatHeating)
+  {
+    gLastSeatHeating = this.SeatHeatingRequest;
+    $SeatCmd::SeatHeating = gLastSeatHeating;
+    RouteDone("SeatHeatingRequest");
+  }
+}
+
+on linFrame SeatStatus
+{
+  int pos;
+
+  pos = $SeatStatus::SeatPositionStatus;
+  if (pos != gLastSeatFb)
+  {
+    gLastSeatFb = pos;
+    $SeatFeedback::SeatPositionFeedback = pos;
+    RouteDone("SeatPositionFeedback");
+  }
+}
+
+on message VehicleData
+{
+  if (this.VehicleSpeed.phys != gLastSpeed)
+  {
+    gLastSpeed = this.VehicleSpeed.phys;
+    $VehicleSpeedPDU::VehicleSpeed = gLastSpeed;
+    RouteDone("VehicleSpeed");
+  }
+}
+
+on message EngineData
+{
+  int state;
+
+  state = this.EngineState;
+
+  if (state != gLastIgnition)
+  {
+    gLastIgnition = state;
+
+    if (state == 0)
+    {
+      $SeatRequest::SeatHeatingRequest = 0;
+      $SeatCmd::SeatVentilation = 0;
+      $BrakePDU::BrakePressure = 0;
+    }
+  }
+}
+
+void OnUdpReceiveFrom(dword socket, long result, dword address, dword port, char buffer[], dword size)
+{
+  int  request;
+  char response[1];
+
+  write("Gateway: UDP callback, result %d, size %d", result, size);
+
+  if ((result == 0) && (size >= 1))
+  {
+    if ((@sysvar::Vehicle::RateLimitEnabled == 1) && ((gNowMs - gLastDiagTimeMs) < kMinGapMs))
+    {
+      gDroppedCount++;
+      @sysvar::Vehicle::DiagDroppedCount = gDroppedCount;
+    }
+    else
+    {
+      gLastDiagTimeMs = gNowMs;
+      request = buffer[0] & 0xFF;
+
+      gDiagMsg.DiagnosticCommand = request;
+      output(gDiagMsg);
+      RouteDone("DiagnosticCommand");
+
+      response[0] = (request + 0x40) & 0xFF;
+      gSocket.SendTo(address, port, response, 1);
+    }
+  }
+  gSocket.ReceiveFrom(gRxBuffer, elcount(gRxBuffer));
+}
+
+on linFrame SeatCmd
+{
+  @sysvar::Vehicle::SeatVentilationOn = ($SeatCmd::SeatVentilation != 0) ? 1 : 0;
+}

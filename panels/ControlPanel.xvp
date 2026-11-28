@@ -1,0 +1,242 @@
+<?xml version="1.0"?>
+<Panel Type="Vector.CANalyzer.Panels.PanelSerializer, Vector.CANalyzer.Panels.Serializer, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null">
+  <Object Type="Vector.CANalyzer.Panels.Runtime.Panel, Vector.CANalyzer.Panels.Common, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="Panel" Children="Controls" ControlName="ControlPanel">
+    <Object Type="Vector.CANalyzer.Panels.Design.CheckBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="CheckBoxControl2" Children="Controls" ControlName="Check Box">
+      <Property Name="Name">CheckBoxControl2</Property>
+      <Property Name="Size">82, 17</Property>
+      <Property Name="Location">227, 552</Property>
+      <Property Name="Text">Rate Limiter</Property>
+      <Property Name="SymbolConfiguration">5;16;Vehicle;;;RateLimitEnabled;1;;;-1;;;</Property>
+      <Property Name="TabIndex">35</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl9" Children="Controls" ControlName="Button">
+      <Property Name="Name">ButtonControl9</Property>
+      <Property Name="Size">109, 48</Property>
+      <Property Name="Location">353, 575</Property>
+      <Property Name="ReleaseValueVT">1;Lower;1</Property>
+      <Property Name="ReleaseValue">1</Property>
+      <Property Name="Text">Stop Flood</Property>
+      <Property Name="ForeColor">Black</Property>
+      <Property Name="SymbolConfiguration">5;16;Vehicle;;;StopFlood;1;;;-1;;;</Property>
+      <Property Name="TabIndex">34</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl8" Children="Controls" ControlName="Button">
+      <Property Name="Name">ButtonControl8</Property>
+      <Property Name="Size">109, 48</Property>
+      <Property Name="Location">227, 575</Property>
+      <Property Name="ReleaseValueVT">1;Lower;1</Property>
+      <Property Name="ReleaseValue">1</Property>
+      <Property Name="Text">Start Flood</Property>
+      <Property Name="ForeColor">Black</Property>
+      <Property Name="SymbolConfiguration">5;16;Vehicle;;;StartFlood;1;;;-1;;;</Property>
+      <Property Name="TabIndex">24</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl9" Children="Controls" ControlName="Static Text 2">
+      <Property Name="Name">StaticTextControl9</Property>
+      <Property Name="Size">75, 13</Property>
+      <Property Name="Location">277, 464</Property>
+      <Property Name="Text">Steering angle</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.TrackBarControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="TrackBarControl5" Children="Controls" ControlName="SteeringAngleSlider">
+      <Property Name="Name">TrackBarControl5</Property>
+      <Property Name="Size">190, 47</Property>
+      <Property Name="Location">264, 483</Property>
+      <Property Name="Maximum">540</Property>
+      <Property Name="Minimum">-540</Property>
+      <Property Name="MaximumDouble">540</Property>
+      <Property Name="MinimumDouble">-540</Property>
+      <Property Name="SymbolConfiguration">5;2;Vehicle;BrakeControl;BrakePDU;SteeringAngle;1;FlexRay_Brake;;-1;;;</Property>
+      <Property Name="TabIndex">15</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl8" Children="Controls" ControlName="Static Text 2">
+      <Property Name="Name">StaticTextControl8</Property>
+      <Property Name="Size">79, 13</Property>
+      <Property Name="Location">31, 464</Property>
+      <Property Name="Text">Brake Pressure</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.TrackBarControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="TrackBarControl4" Children="Controls" ControlName="BrakePressureSlider">
+      <Property Name="Name">TrackBarControl4</Property>
+      <Property Name="Size">190, 47</Property>
+      <Property Name="Location">31, 483</Property>
+      <Property Name="Maximum">250</Property>
+      <Property Name="MaximumDouble">250</Property>
+      <Property Name="SymbolConfiguration">5;2;Vehicle;BrakeControl;BrakePDU;BrakePressure;1;FlexRay_Brake;;-1;;;</Property>
+      <Property Name="TabIndex">13</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl1" Children="Controls" ControlName="Static Text 2">
+      <Property Name="Name">StaticTextControl1</Property>
+      <Property Name="Size">56, 13</Property>
+      <Property Name="Location">277, 392</Property>
+      <Property Name="Text">Ventilation</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.TrackBarControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="TrackBarControl3" Children="Controls" ControlName="SeatVentilationSlider">
+      <Property Name="Name">TrackBarControl3</Property>
+      <Property Name="Size">211, 47</Property>
+      <Property Name="Location">264, 411</Property>
+      <Property Name="Maximum">15</Property>
+      <Property Name="MaximumDouble">15</Property>
+      <Property Name="SymbolConfiguration">5;2;LIN_Seat;SeatMaster;SeatCmd;SeatVentilation;1;LIN_Seat;;-1;;;</Property>
+      <Property Name="TabIndex">11</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl7" Children="Controls" ControlName="Button">
+      <Property Name="Name">ButtonControl7</Property>
+      <Property Name="Size">157, 48</Property>
+      <Property Name="Location">31, 575</Property>
+      <Property Name="ReleaseValueVT">1;Lower;1</Property>
+      <Property Name="ReleaseValue">1</Property>
+      <Property Name="Text">Send diagnostics request</Property>
+      <Property Name="ForeColor">Black</Property>
+      <Property Name="SymbolConfiguration">5;16;Vehicle;;;SendDiagRequest;1;;;-1;;;</Property>
+      <Property Name="TabIndex">10</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl7" Children="Controls" ControlName="Static Text 2">
+      <Property Name="Name">StaticTextControl7</Property>
+      <Property Name="Size">52, 13</Property>
+      <Property Name="Location">362, 41</Property>
+      <Property Name="Text">Headlight</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl6" Children="Controls" ControlName="Static Text 2">
+      <Property Name="Name">StaticTextControl6</Property>
+      <Property Name="Size">41, 13</Property>
+      <Property Name="Location">264, 41</Property>
+      <Property Name="Text">Ignition</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl5" Children="Controls" ControlName="Static Text 2">
+      <Property Name="Name">StaticTextControl5</Property>
+      <Property Name="Size">78, 13</Property>
+      <Property Name="Location">22, 381</Property>
+      <Property Name="Text">Seat Functions</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl4" Children="Controls" ControlName="Static Text 2">
+      <Property Name="Name">StaticTextControl4</Property>
+      <Property Name="Size">110, 13</Property>
+      <Property Name="Location">22, 258</Property>
+      <Property Name="Text">Vehicle Speed (km/h)</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl3" Children="Controls" ControlName="Static Text 2">
+      <Property Name="Name">StaticTextControl3</Property>
+      <Property Name="Size">107, 13</Property>
+      <Property Name="Location">22, 150</Property>
+      <Property Name="Text">Engine Speed (RPM)</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.StaticTextControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="StaticTextControl2" Children="Controls" ControlName="Static Text 2">
+      <Property Name="Name">StaticTextControl2</Property>
+      <Property Name="Size">88, 13</Property>
+      <Property Name="Location">22, 22</Property>
+      <Property Name="Text">Vehicle functions</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.CheckBoxControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="CheckBoxControl1" Children="Controls" ControlName="SeatHeatingCheckbox">
+      <Property Name="Name">CheckBoxControl1</Property>
+      <Property Name="Size">49, 17</Property>
+      <Property Name="Location">277, 359</Property>
+      <Property Name="Text">Heat</Property>
+      <Property Name="SymbolConfiguration">5;2;CAN_Vehicle;Dashboard;SeatRequest;SeatHeatingRequest;1;CAN_Vehicle;;-1;;;</Property>
+      <Property Name="TabIndex">9</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl6" Children="Controls" ControlName="SeatPos1Button">
+      <Property Name="Name">ButtonControl6</Property>
+      <Property Name="Size">75, 23</Property>
+      <Property Name="Location">113, 400</Property>
+      <Property Name="ReleaseValueVT">1;Lower;Pos2</Property>
+      <Property Name="ReleaseValue">2</Property>
+      <Property Name="PressValueVT">1;Lower;Pos2</Property>
+      <Property Name="PressValue">2</Property>
+      <Property Name="Text">Position 2</Property>
+      <Property Name="SymbolConfiguration">5;2;CAN_Vehicle;Dashboard;SeatRequest;SeatPositionRequest;1;CAN_Vehicle;;-1;;;</Property>
+      <Property Name="TabIndex">8</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl5" Children="Controls" ControlName="SeatPos1Button">
+      <Property Name="Name">ButtonControl5</Property>
+      <Property Name="Size">75, 23</Property>
+      <Property Name="Location">22, 400</Property>
+      <Property Name="ReleaseValueVT">1;Lower;Pos1</Property>
+      <Property Name="ReleaseValue">1</Property>
+      <Property Name="PressValueVT">1;Lower;Pos1</Property>
+      <Property Name="Text">Positon 1</Property>
+      <Property Name="SymbolConfiguration">5;2;CAN_Vehicle;Dashboard;SeatRequest;SeatPositionRequest;1;CAN_Vehicle;;-1;;;</Property>
+      <Property Name="TabIndex">7</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.TrackBarControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="TrackBarControl2" Children="Controls" ControlName="VehicleSpeedSlider">
+      <Property Name="Name">TrackBarControl2</Property>
+      <Property Name="Size">431, 47</Property>
+      <Property Name="Location">31, 277</Property>
+      <Property Name="Maximum">220</Property>
+      <Property Name="LargeChange">1</Property>
+      <Property Name="SmallChangeDouble">0.01</Property>
+      <Property Name="LargeChangeDouble">0.05</Property>
+      <Property Name="TickFrequencyDouble">0.01</Property>
+      <Property Name="MaximumDouble">220</Property>
+      <Property Name="SymbolConfiguration">5;2;CAN_Vehicle;Dashboard;VehicleData;VehicleSpeed;1;CAN_Vehicle;;-1;;;</Property>
+      <Property Name="TabIndex">6</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.TrackBarControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="TrackBarControl1" Children="Controls" ControlName="EngineSpeedSlider">
+      <Property Name="Name">TrackBarControl1</Property>
+      <Property Name="Size">431, 47</Property>
+      <Property Name="Location">31, 169</Property>
+      <Property Name="Maximum">8000</Property>
+      <Property Name="LargeChange">1</Property>
+      <Property Name="SmallChangeDouble">0.25</Property>
+      <Property Name="LargeChangeDouble">1.25</Property>
+      <Property Name="TickFrequencyDouble">0.25</Property>
+      <Property Name="MaximumDouble">8000</Property>
+      <Property Name="SymbolConfiguration">5;2;CAN_Vehicle;Dashboard;EngineData;EngineSpeed;1;CAN_Vehicle;;-1;;;</Property>
+      <Property Name="TabIndex">5</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl4" Children="Controls" ControlName="Button 3">
+      <Property Name="Name">ButtonControl4</Property>
+      <Property Name="Size">47, 45</Property>
+      <Property Name="Location">415, 66</Property>
+      <Property Name="PressValueVT">1;Lower;0</Property>
+      <Property Name="PressValue">0</Property>
+      <Property Name="Text">Off</Property>
+      <Property Name="SymbolConfiguration">5;2;CAN_Vehicle;BCM;HeadLightStatus;HeadLightStatus;1;CAN_Vehicle;;-1;;;</Property>
+      <Property Name="TabIndex">4</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl3" Children="Controls" ControlName="Button 3">
+      <Property Name="Name">ButtonControl3</Property>
+      <Property Name="Size">47, 45</Property>
+      <Property Name="Location">362, 66</Property>
+      <Property Name="ReleaseValueVT">1;Lower;1</Property>
+      <Property Name="ReleaseValue">1</Property>
+      <Property Name="Text">On</Property>
+      <Property Name="SymbolConfiguration">5;2;CAN_Vehicle;BCM;HeadLightStatus;HeadLightStatus;1;CAN_Vehicle;;-1;;;</Property>
+      <Property Name="TabIndex">3</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.SwitchControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="SwitchControl1" ControlName="Switch/Indicator">
+      <Property Name="Name">SwitchControl1</Property>
+      <Property Name="Size">34, 45</Property>
+      <Property Name="Location">264, 66</Property>
+      <Property Name="StateCnt">2</Property>
+      <Property Name="SwitchValues">1;2;0;1</Property>
+      <Property Name="SwitchValuesRx">1;2;0;1</Property>
+      <Property Name="SwitchValuesVT">1;2;0/Lower/0;1/Lower/1</Property>
+      <Property Name="SymbolConfiguration">5;2;CAN_Vehicle;Dashboard;EngineData;EngineState;1;CAN_Vehicle;;-1;;;</Property>
+      <Property Name="TabIndex">2</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl2" Children="Controls" ControlName="Button 2">
+      <Property Name="Name">ButtonControl2</Property>
+      <Property Name="Size">75, 70</Property>
+      <Property Name="Location">113, 41</Property>
+      <Property Name="PressValueVT">1;Lower;0</Property>
+      <Property Name="PressValue">0</Property>
+      <Property Name="Text">Unlock</Property>
+      <Property Name="SymbolConfiguration">5;2;CAN_Vehicle;BCM;DoorStatus;DoorLockStatus;1;CAN_Vehicle;;-1;;;</Property>
+      <Property Name="TabIndex">1</Property>
+    </Object>
+    <Object Type="Vector.CANalyzer.Panels.Design.ButtonControl, Vector.CANalyzer.Panels.CommonControls, Version=11.0.81.0, Culture=neutral, PublicKeyToken=null" Name="ButtonControl1" Children="Controls" ControlName="Button">
+      <Property Name="Name">ButtonControl1</Property>
+      <Property Name="Size">75, 70</Property>
+      <Property Name="Location">22, 41</Property>
+      <Property Name="ReleaseValueVT">1;Lower;1</Property>
+      <Property Name="ReleaseValue">1</Property>
+      <Property Name="Text">Lock</Property>
+      <Property Name="ForeColor">Black</Property>
+      <Property Name="TransparentColor">PowderBlue</Property>
+      <Property Name="SymbolConfiguration">5;2;CAN_Vehicle;BCM;DoorStatus;DoorLockStatus;1;CAN_Vehicle;;-1;;;</Property>
+      <Property Name="TabIndex">0</Property>
+    </Object>
+    <Property Name="Name">Panel</Property>
+    <Property Name="Size">500, 636</Property>
+    <Property Name="BackColor">RosyBrown</Property>
+  </Object>
+</Panel>

@@ -1,0 +1,105 @@
+
+
+LIN_description_file;
+LIN_protocol_version = "2.2";
+LIN_language_version = "2.2";
+LIN_speed = 19.2 kbps;
+
+Nodes {
+  Master: SeatMaster, 5 ms, 0.1 ms ;
+  Slaves: SeatSlave ;
+}
+
+Signals {
+  SeatPosition: 2, 0, SeatMaster, SeatSlave ;
+  SeatHeating: 1, 0, SeatMaster, SeatSlave ;
+  SeatVentilation: 4, 0, SeatMaster, SeatSlave ;
+  SeatPositionStatus: 2, 0, SeatSlave, SeatMaster ;
+  SeatSlaveError: 1, 0, SeatSlave, SeatMaster ;
+}
+
+Diagnostic_signals {
+  MasterReqB0: 8, 0 ;
+  MasterReqB1: 8, 0 ;
+  MasterReqB2: 8, 0 ;
+  MasterReqB3: 8, 0 ;
+  MasterReqB4: 8, 0 ;
+  MasterReqB5: 8, 0 ;
+  MasterReqB6: 8, 0 ;
+  MasterReqB7: 8, 0 ;
+  SlaveRespB0: 8, 0 ;
+  SlaveRespB1: 8, 0 ;
+  SlaveRespB2: 8, 0 ;
+  SlaveRespB3: 8, 0 ;
+  SlaveRespB4: 8, 0 ;
+  SlaveRespB5: 8, 0 ;
+  SlaveRespB6: 8, 0 ;
+  SlaveRespB7: 8, 0 ;
+}
+
+
+
+Frames {
+  SeatCmd: 16, SeatMaster, 2 {
+    SeatPosition, 0 ;
+    SeatHeating, 2 ;
+    SeatVentilation, 3 ;
+  }
+  SeatStatus: 17, SeatSlave, 2 {
+    SeatPositionStatus, 0 ;
+    SeatSlaveError, 2 ;
+  }
+}
+
+
+
+Diagnostic_frames {
+  MasterReq: 0x3c {
+    MasterReqB0, 0 ;
+    MasterReqB1, 8 ;
+    MasterReqB2, 16 ;
+    MasterReqB3, 24 ;
+    MasterReqB4, 32 ;
+    MasterReqB5, 40 ;
+    MasterReqB6, 48 ;
+    MasterReqB7, 56 ;
+  }
+  SlaveResp: 0x3d {
+    SlaveRespB0, 0 ;
+    SlaveRespB1, 8 ;
+    SlaveRespB2, 16 ;
+    SlaveRespB3, 24 ;
+    SlaveRespB4, 32 ;
+    SlaveRespB5, 40 ;
+    SlaveRespB6, 48 ;
+    SlaveRespB7, 56 ;
+  }
+}
+
+Node_attributes {
+  SeatSlave{
+    LIN_protocol = "2.2" ;
+    configured_NAD = 0xFF ;
+    initial_NAD = 0xFF ;
+    product_id = 0x0, 0x0, 255 ;
+    response_error = SeatSlaveError ;
+    P2_min = 50 ms ;
+    ST_min = 0 ms ;
+    N_As_timeout = 1000 ms ;
+    N_Cr_timeout = 1000 ms ;
+    configurable_frames {
+      SeatCmd ;
+      SeatStatus ;
+    }
+  }
+}
+
+Schedule_tables {
+ SeatSchedule {
+    SeatStatus delay 20 ms ;
+    SeatCmd delay 20 ms ;
+  }
+}
+
+
+

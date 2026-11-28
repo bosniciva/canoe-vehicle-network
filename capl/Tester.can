@@ -1,0 +1,58 @@
+/*@!Encoding:1252*/
+
+variables
+{
+  UdpSocket gSocket;
+  char gRxBuffer[1500];
+  char gTxData[1];
+}
+
+on start
+{
+  gSocket = UdpSocket::Open(0, 40002);
+
+  if (IpGetLastError() != 0)
+  {
+    write("Tester: UdpSocket::Open failed with result %d", IpGetLastError());
+    return;
+  }
+
+  gSocket.ReceiveFrom(gRxBuffer, elcount(gRxBuffer));
+
+  if ((gSocket.GetLastSocketError() != 0) && (gSocket.GetLastSocketError() != 997))
+  {
+    write("Tester: ReceiveFrom failed with result %d", gSocket.GetLastSocketError());
+  }
+}
+
+on preStop
+{
+  gSocket.Close();
+}
+
+on sysvar_update sysvar::Vehicle::SendDiagRequest
+{
+  if (@this == 0)
+  {
+    return;
+  }
+
+  gTxData[0] = @this;
+
+  gSocket.SendTo(IpGetAddressAsNumber( "192.168.1.20" ), 40001, gTxData, 1);
+  write("Tester: request %d sent, socket error %d", @this, gSocket.GetLastSocketError());
+
+  @sysvar::Vehicle::DiagnosticRequest = @this;
+}
+
+void OnUdpReceiveFrom(dword socket, long result, dword address, dword port, char buffer[], dword size)
+{
+  write("Tester: UDP callback, result %d, size %d", result, size);
+
+  if ((result == 0) && (size >= 1))
+  {
+    @sysvar::Vehicle::DiagnosticResponse = buffer[0] & 0xFF;
+  }
+
+  gSocket.ReceiveFrom( gRxBuffer, elcount(gRxBuffer) );
+}

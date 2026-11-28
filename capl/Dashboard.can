@@ -1,0 +1,124 @@
+/*@!Encoding:1252*/
+
+// engine speed [rpm] = kIdleRpm + kRpmPerKmh * vehicle speed [km/h]
+
+variables
+{
+  msTimer tLogic;
+  const dword kPollMs = 20;
+
+  const double kIdleRpm = 800;
+  const double kRpmPerKmh = 30;
+  const double kMaxKmh = 220;
+  const double kMaxRpm = 8000;
+
+  const double kTolRpm = 1.0;
+  const double kTolKmh = 0.6;
+
+  int gLastState = -1;
+  double gLastRpm = 0;
+  double gLastKmh = 0;
+}
+
+on start
+{
+  setTimer(tLogic, kPollMs);
+}
+
+on preStop
+{
+  cancelTimer(tLogic);
+}
+
+double Diff(double a, double b)
+{
+  if (a > b)
+  {
+    return a - b;
+  }
+  return b - a;
+}
+
+void SetSpeeds(double rpm, double kmh)
+{
+  gLastRpm = rpm;
+  gLastKmh = kmh;
+
+  $EngineData::EngineSpeed = rpm;
+  $VehicleData::VehicleSpeed = kmh;
+}
+
+void EnableIgnitionControls(int enable)
+{
+  EnableControl("ControlPanel", "EngineSpeedSlider", enable);
+  EnableControl("ControlPanel", "VehicleSpeedSlider", enable);
+  EnableControl("ControlPanel", "SeatPos1Button", enable);
+  EnableControl("ControlPanel", "SeatPos2Button", enable);
+  EnableControl("ControlPanel", "SeatHeatingCheckbox", enable);
+  EnableControl("ControlPanel", "SeatVentilationSlider", enable);
+  EnableControl("ControlPanel", "BrakePressureSlider", enable);
+  EnableControl("ControlPanel", "SteeringAngleSlider", enable);
+}
+
+void RunLogic()
+{
+  int state;
+  double rpm;
+  double kmh;
+  double newRpm;
+  double newKmh;
+
+  state = $EngineData::EngineState;
+  rpm = $EngineData::EngineSpeed;
+  kmh = $VehicleData::VehicleSpeed;
+
+  if (state != gLastState)
+  {
+    gLastState = state;
+    EnableIgnitionControls(state);
+
+    if (state == 0)
+    {
+      SetSpeeds(0, 0);
+    }
+    else
+    {
+      SetSpeeds(kIdleRpm, 0);
+    }
+  }
+  else if (state == 0)
+  {
+    if ((rpm != 0) || (kmh != 0))
+    {
+      SetSpeeds(0, 0);
+    }
+  }
+  else if (Diff(rpm, gLastRpm) > kTolRpm)
+  {
+    newKmh = (rpm - kIdleRpm) / kRpmPerKmh;
+    if (newKmh < 0)
+    {
+      newKmh = 0;
+    }
+    if (newKmh > kMaxKmh)
+    {
+      newKmh = kMaxKmh;
+    }
+    SetSpeeds(rpm, newKmh);
+  }
+  else if (Diff(kmh, gLastKmh) > kTolKmh)
+  {
+    newRpm = kIdleRpm + kmh * kRpmPerKmh;
+    if (newRpm > kMaxRpm)
+    {
+      newRpm = kMaxRpm;
+    }
+    SetSpeeds(newRpm, kmh);
+  }
+}
+
+on timer tLogic
+{
+  RunLogic();
+  setTimer(tLogic, kPollMs);
+}

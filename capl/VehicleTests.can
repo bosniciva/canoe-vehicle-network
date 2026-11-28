@@ -1,0 +1,141 @@
+/*@!Encoding:1252*/
+
+variables
+{
+  const dword kSettle = 500;
+}
+
+void CheckEqual(char tag[], char text[], double actual, double expected)
+{
+  double diff;
+
+  write("%s: expected %f, got %f", text, expected, actual);
+
+  diff = actual - expected;
+  if (diff < 0)
+  {
+    diff = -diff;
+  }
+
+  if (diff < 0.05)
+  {
+    testStepPass(tag, text);
+  }
+  else
+  {
+    testStepFail(tag, text);
+  }
+}
+
+testcase TC01_IgnitionUpdatesEngineState()
+{
+  testStep("1", "Ignition ON writes EngineState = 1");
+  $EngineData::EngineState = 1;
+  testWaitForTimeout(kSettle);
+  CheckEqual("1", "EngineState after Ignition ON", $EngineData::EngineState, 1);
+
+  testStep("2", "Ignition OFF writes EngineState = 0");
+  $EngineData::EngineState = 0;
+  testWaitForTimeout(kSettle);
+  CheckEqual("2", "EngineState after Ignition OFF", $EngineData::EngineState, 0);
+}
+
+testcase TC02_EngineSpeedFollowsSlider()
+{
+  testStep("1", "Ignition ON: engine idles at 800 rpm");
+  $EngineData::EngineState = 1;
+  testWaitForTimeout(kSettle);
+  CheckEqual("1", "EngineSpeed at idle = 800 rpm", $EngineData::EngineSpeed, 800);
+
+  testStep("2", "Engine speed slider at 3800 rpm, vehicle speed follows");
+  $EngineData::EngineSpeed = 3800;
+  testWaitForTimeout( kSettle );
+  CheckEqual("2", "EngineSpeed = 3800 rpm", $EngineData::EngineSpeed, 3800);
+  CheckEqual("3", "VehicleSpeed = 100 km/h", $VehicleData::VehicleSpeed, 100);
+
+  testStep("3", "Vehicle speed slider at 200 km/h, engine speed follows");
+  $VehicleData::VehicleSpeed = 200;
+  testWaitForTimeout(kSettle);
+  CheckEqual("4", "VehicleSpeed = 200 km/h", $VehicleData::VehicleSpeed, 200);
+  CheckEqual("5", "EngineSpeed = 6800 rpm", $EngineData::EngineSpeed, 6800);
+
+  testStep("4", "Ignition OFF: both speeds drop to 0");
+  $EngineData::EngineState = 0;
+  testWaitForTimeout(kSettle);
+  CheckEqual("6", "EngineSpeed = 0 rpm", $EngineData::EngineSpeed, 0);
+  CheckEqual("7", "VehicleSpeed = 0 km/h", $VehicleData::VehicleSpeed, 0);
+}
+
+testcase TC03_CanToLinRouting()
+{
+  testStep("0", "Ignition ON");
+  $EngineData::EngineState = 1;
+  testWaitForTimeout(kSettle);
+
+  testStep("1", "CAN SeatPositionRequest = 2 must reach LIN SeatCmd");
+  $SeatRequest::SeatPositionRequest = 2;
+  testWaitForTimeout(kSettle);
+  CheckEqual("1", "LIN SeatPosition follows CAN request", $SeatCmd::SeatPosition, 2);
+
+  testStep("2", "CAN SeatHeatingRequest = 1 must reach LIN SeatCmd");
+  $SeatRequest::SeatHeatingRequest = 1;
+  testWaitForTimeout(kSettle);
+  CheckEqual("2", "LIN SeatHeating follows CAN request", $SeatCmd::SeatHeating, 1);
+
+  testStep("3", "Ignition OFF switches the seat heating off");
+  $EngineData::EngineState = 0;
+  testWaitForTimeout(kSettle);
+  CheckEqual("3", "CAN SeatHeatingRequest reset to 0", $SeatRequest::SeatHeatingRequest, 0);
+  CheckEqual("4", "LIN SeatHeating follows (0)", $SeatCmd::SeatHeating, 0);
+}
+
+testcase TC04_LinToCanRouting()
+{
+  testStep("1", "LIN SeatPositionStatus = 1 must reach CAN SeatFeedback");
+  $SeatRequest::SeatPositionRequest = 1;
+  testWaitForTimeout(kSettle);
+  CheckEqual("1", "CAN SeatPositionFeedback follows LIN status", $SeatFeedback::SeatPositionFeedback, 1);
+}
+
+testcase TC05_FlexRayBrakePressure()
+{
+  testStep("0", "Ignition ON");
+  $EngineData::EngineState = 1;
+  testWaitForTimeout(kSettle);
+
+  testStep("1", "BrakePressure = 50 bar is sent in BrakeFrame (FlexRay)");
+  $BrakePDU::BrakePressure = 50;
+  testWaitForTimeout(kSettle);
+  CheckEqual("1", "BrakePressure on FlexRay = 50 bar", $BrakePDU::BrakePressure, 50);
+
+  testStep("2", "Ignition OFF releases the brake");
+  $EngineData::EngineState = 0;
+  testWaitForTimeout(kSettle);
+  CheckEqual("2", "BrakePressure on FlexRay reset to 0 bar", $BrakePDU::BrakePressure, 0);
+
+  testStep("3", "Check the Data Window and the FlexRay Trace for BrakeFrame");
+}
+
+testcase TC06_EthernetDiagnostics()
+{
+  @sysvar::Vehicle::DiagnosticRequest = 0;
+  @sysvar::Vehicle::DiagnosticResponse = 0;
+
+  testStep("1", "Tester sends DiagnosticRequest 16 over Ethernet");
+  @sysvar::Vehicle::SendDiagRequest = 16;
+  testWaitForTimeout(1000);
+
+  CheckEqual("1", "DiagnosticRequest = 16", @sysvar::Vehicle::DiagnosticRequest, 16);
+  CheckEqual("2", "DiagnosticResponse = 80 (request + 0x40)", @sysvar::Vehicle::DiagnosticResponse, 80);
+  CheckEqual("3", "Gateway routed DiagnosticCommand = 16 to CAN", $DiagCommand::DiagnosticCommand, 16);
+}
+
+void MainTest()
+{
+  TC01_IgnitionUpdatesEngineState();
+  TC02_EngineSpeedFollowsSlider();
+  TC03_CanToLinRouting();
+  TC04_LinToCanRouting();
+  TC05_FlexRayBrakePressure();
+  TC06_EthernetDiagnostics();
+}
